@@ -1,0 +1,12 @@
+genotype,assembly,annotation
+Arabidopsis_thaliana,arabidopsis_thaliana/GCF_000001735.4-genome.fa,arabidopsis_thaliana/Arabidopsis_thaliana-GCF_000001735.4-genome.helixer.gff
+Beta_vulgaris,beta_vulgaris/GCF_002917755.1-genome.fa,beta_vulgaris/Beta_vulgaris_subsp_vulgaris-GCF_002917755.1-genome.helixer.gff
+Brassica_oleracea,brassica_oleracea/GCF_000695525.1-genome.fa,brassica_oleracea/Brassica_oleracea_var_oleracea-GCF_000695525.1-genome.helixer.gff
+Camelina_sativa,camelina_sativa/GCF_000633955.1-genome.fa,camelina_sativa/Camelina_sativa-GCF_000633955.1-genome.helixer.gff
+Cucumis_sativus,cucumis_sativus/GCF_000004075.3-genome.fa,cucumis_sativus/Cucumis_sativus-GCF_000004075.3-genome.helixer.gff
+Daucus_carota,daucus_carota/GCF_001625215.1-genome.fa,daucus_carota/Daucus_carota_subsp_sativus-GCF_001625215.1-genome.helixer.gff
+Glycine_max,glycine_max/GCF_000004515.6-genome.fa,glycine_max/Glycine_max-GCF_000004515.6-genome.helixer.gff
+Oryza_sativa,oryza_sativa/GCF_001433935.1-genome.fa,oryza_sativa/Oryza_sativa_Japonica_Group-GCF_001433935.1-genome.helixer.gff
+Solanum_lycopersicum,solanum_lycopersicum/GCF_000188115.5-genome.fa,solanum_lycopersicum/Solanum_lycopersicum-GCF_000188115.5-genome.helixer.gff
+Sorghum_bicolor,sorghum_bicolor/GCF_000003195.3-genome.fa,sorghum_bicolor/Sorghum_bicolor-GCF_000003195.3-genome.helixer.gff
+Zea_mays,zea_mays/GCF_902167145.1-genome.fa,zea_mays/Zea_mays-GCF_902167145.1-genome.helixer.gff
