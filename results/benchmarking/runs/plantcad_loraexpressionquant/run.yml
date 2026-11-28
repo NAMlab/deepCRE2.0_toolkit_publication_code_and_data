@@ -1,0 +1,43 @@
+# DeepCis Prediction Workflow Input File
+# This file contains the input parameters for the DeepCis prediction workflow
+
+# Pan-genome index file (CSV format with genotype, annotation, assembly columns)
+pangenome_index_path:
+  class: File
+  path: ../../../data/genome_index.csv
+
+# Pan-genome root directory path
+pangenome_path:
+  class: Directory
+  path: ../../../data
+
+# Target genes to extract, optional for just DeepCis output
+# target_genes:
+  # class: File
+
+# Feature type to extract around, e.g. "gene", or "CDS"
+feature_type: "CDS"
+
+# Extraction options
+upstream: 1024    # Nucleotides to extract upstream of the gene
+downstream: 1024  # Nucleotides to extract downstream of the gene
+
+# Path to the assays directory
+assays_dir:
+  class: Directory
+  path: ../../../data
+
+# Trained PlanCAD model used as basis for fine-tuned models
+model_base:
+  class: Directory
+  path: models/PlantCAD2-Small-l24-d0768
+
+# Trained LoRA-fine-tuned PlanCAD model for expression prediction
+model_loraexpression:
+  class: Directory
+  path: models/cross_species_leaf_absolute_expression_plantcad2_small
+
+# Genotype(s) to run the analysis for (all by default)
+genotypes:
+  - "Arabidopsis_thaliana"
+  - "Zea_mays"
