@@ -16,3 +16,15 @@
 [submodule "code/06_benchmarking/workflows/PanGenomeTools"]
 	path = code/06_benchmarking/workflows/PanGenomeTools
 	url = https://github.com/pfennigt/PanGenomeTools.git
+[submodule "results/benchmarking/runs/plantcad_loraexpressionbinary/models/PlantCAD2-Small-l24-d0768"]
+	path = results/benchmarking/runs/plantcad_loraexpressionbinary/models/PlantCAD2-Small-l24-d0768
+	url = https://huggingface.co/kuleshov-group/PlantCAD2-Small-l24-d0768
+[submodule "results/benchmarking/runs/plantcad_loraexpressionbinary/models/cross_species_leaf_on_off_expression_plantcad2_small"]
+	path = results/benchmarking/runs/plantcad_loraexpressionbinary/models/cross_species_leaf_on_off_expression_plantcad2_small
+	url = https://huggingface.co/plantcad/cross_species_leaf_on_off_expression_plantcad2_small
+[submodule "results/benchmarking/runs/plantcad_loraexpressionquant/models/PlantCAD2-Small-l24-d0768"]
+	path = results/benchmarking/runs/plantcad_loraexpressionquant/models/PlantCAD2-Small-l24-d0768
+	url = https://huggingface.co/kuleshov-group/PlantCAD2-Small-l24-d0768
+[submodule "results/benchmarking/runs/plantcad_loraexpressionquant/models/cross_species_leaf_absolute_expression_plantcad2_small"]
+	path = results/benchmarking/runs/plantcad_loraexpressionquant/models/cross_species_leaf_absolute_expression_plantcad2_small
+	url = https://huggingface.co/plantcad/cross_species_leaf_absolute_expression_plantcad2_small
