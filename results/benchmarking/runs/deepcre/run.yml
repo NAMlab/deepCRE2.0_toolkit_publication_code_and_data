@@ -1,0 +1,40 @@
+# DeepCRE Prediction Workflow Input File
+# This file contains the input parameters for the DeepCRE prediction workflow
+
+# Pan-genome index file (CSV format with genotype, annotation, assembly columns)
+pangenome_index_path:
+  class: File
+  path: ../../../data/genome_index.csv
+
+# Pan-genome root directory path
+pangenome_path:
+  class: Directory
+  path: ../../../data
+
+# Paths to prediction models
+prediction_models:
+  - class: File
+    path: ../../../models/ssr/Atha_S0X0.75dPm_v8val_seed2026_NC_003076.8_ssr_train_models_261015_161349.h5
+  - class: File
+    path: ../../../models/ssr/Zmay_S0X0.75dPm_v8val_seed2026_NC_050096.1_ssr_train_models_261015_170459.h5
+  - class: File
+    path: ../../../models/msr/MSR_dPm_all_leaf_seed2026_Atha_dPm_leaf_msr_train_models_261015_171428.h5
+  - class: File
+    path: ../../../models/msr/MSR_dPm_all_leaf_seed2026_Zmay_dPm_leaf_msr_train_models_261015_200259.h5
+  - class: File
+    path: ../../../models/msr/MSR_dPm_dicots_leaf_seed2026_Atha_dPm_leaf_msr_train_models_261015_171713.h5
+  - class: File
+    path: ../../../models/msr/MSR_dPm_monocots_leaf_seed2026_Zmay_dPm_leaf_msr_train_models_261015_181848.h5
+
+# Is the model prediction binary or quantitative?
+binary_prediction: true
+
+# Path to the assays directory
+assays_dir:
+  class: Directory
+  path: ../../../data
+
+# Genotype(s) to run the analysis for (all by default)
+genotypes:
+  - "Arabidopsis_thaliana"
+  - "Zea_mays"
