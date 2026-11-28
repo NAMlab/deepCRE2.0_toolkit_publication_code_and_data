@@ -4,12 +4,12 @@
 # Pan-genome index file (CSV format with genotype, annotation, assembly columns)
 pangenome_index_path:
   class: File
-  path: ../../../data/genome_index.csv
+  path: ../../../../data/genome_index.csv
 
 # Pan-genome root directory path
 pangenome_path:
   class: Directory
-  path: ../../../data
+  path: ../../../../data
 
 # Target genes to extract, optional for just DeepCis output
 # target_genes:
@@ -25,7 +25,7 @@ downstream: 1024  # Nucleotides to extract downstream of the gene
 # Path to the assays directory
 assays_dir:
   class: Directory
-  path: ../../../data
+  path: ../../../../data
 
 # Trained PlanCAD model used as basis for fine-tuned models
 model_base:

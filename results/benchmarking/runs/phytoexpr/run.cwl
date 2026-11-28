@@ -75,7 +75,7 @@ inputs:
 steps:
   # Get the genotypes from the pangenome index
   get_genotypes:
-    run: ../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/get_pangenome_genotypes.cwl
+    run: ../../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/get_pangenome_genotypes.cwl
     in:
       pangenome_index: pangenome_index_path
       genotypes: genotypes
@@ -83,7 +83,7 @@ steps:
 
   # Extract sequences
   extract_sequences:
-    run: ../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/extract_genes_from_fasta.cwl
+    run: ../../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/extract_genes_from_fasta.cwl
     in:
       pangenome_index: pangenome_index_path
       pangenome_folder: pangenome_path
@@ -103,7 +103,7 @@ steps:
 
   # DeepCis prediction
   predict:
-    run: ../../../code/06_benchmarking/workflows/cwl/phytoexpr/predict.cwl
+    run: ../../../../code/06_benchmarking/workflows/cwl/phytoexpr/predict.cwl
     in:
       input_file: extract_sequences/extracted_sequences
       models: models # Expected size for DeepCis
@@ -112,7 +112,7 @@ steps:
 
   # Convert prediction to common format
   convert_prediction:
-    run: ../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/phytoexpr/prediction.cwl
+    run: ../../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/phytoexpr/prediction.cwl
     in:
       input_prediction: predict/predictions
       assays_dir: assays_dir
@@ -122,7 +122,7 @@ steps:
 
   # Concatenate the index files
   concat_index:
-    run: ../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/common/concat_indices.cwl
+    run: ../../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/common/concat_indices.cwl
     in:
       index_files: convert_prediction/prediction_index
     out: [combined_index]

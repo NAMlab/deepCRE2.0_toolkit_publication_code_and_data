@@ -4,12 +4,12 @@
 # Pan-genome index file (CSV format with genotype, annotation, assembly columns)
 pangenome_index_path:
   class: File
-  path: ../../../data/genome_index.csv
+  path: ../../../../data/genome_index.csv
 
 # Pan-genome root directory path
 pangenome_path:
   class: Directory
-  path: ../../../data
+  path: ../../../../data
 
 # Feature type to extract around, e.g. "gene", or "CDS"
 feature_type: "gene"
@@ -27,7 +27,7 @@ skip_short_genes: true
 # Path to the assays directory
 assays_dir:
   class: Directory
-  path: ../../../data
+  path: ../../../../data
 
 # Trained DeepCis model
 models:

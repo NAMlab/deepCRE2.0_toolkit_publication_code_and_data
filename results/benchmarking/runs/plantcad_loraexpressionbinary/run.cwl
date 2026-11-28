@@ -58,7 +58,7 @@ inputs:
 steps:
   # Get the genotypes from the pangenome index
   get_genotypes:
-    run: ../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/get_pangenome_genotypes.cwl
+    run: ../../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/get_pangenome_genotypes.cwl
     in:
       pangenome_index: pangenome_index_path
       genotypes: genotypes
@@ -66,7 +66,7 @@ steps:
 
   # Extract sequences
   extract_sequences:
-    run: ../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/extract_genes_from_fasta.cwl
+    run: ../../../../code/06_benchmarking/workflows/PanGenomeTools/cwl/extract_genes_from_fasta.cwl
     in:
       pangenome_index: pangenome_index_path
       pangenome_folder: pangenome_path
@@ -85,7 +85,7 @@ steps:
 
   # Convert FASTAs to expected TSV input format
   convert_sequences:
-    run: ../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/plantcad/fasta_to_tsv.cwl
+    run: ../../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/plantcad/fasta_to_tsv.cwl
     in:
       input_file: extract_sequences/extracted_sequences
       sequence_length: {default: 2048}
@@ -94,7 +94,7 @@ steps:
 
   # Tokenize the input files
   tokenize:
-    run: ../../../code/06_benchmarking/workflows/cwl/plantcad/tokenize.cwl
+    run: ../../../../code/06_benchmarking/workflows/cwl/plantcad/tokenize.cwl
     in:
       data_file: convert_sequences/output_tsv
       model: model_base
@@ -104,7 +104,7 @@ steps:
 
   # Predict Expression using a LoRA fine-tuned model
   predict_loraexpression:
-    run: ../../../code/06_benchmarking/workflows/cwl/plantcad/predict_loraexpression.cwl
+    run: ../../../../code/06_benchmarking/workflows/cwl/plantcad/predict_loraexpression.cwl
     in:
       data_file: tokenize/tokenized
       model_lora: model_loraexpression
@@ -115,7 +115,7 @@ steps:
 
   # Convert prediction to common format
   convert_prediction:
-    run: ../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/plantcad/lora_prediction.cwl
+    run: ../../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/plantcad/lora_prediction.cwl
     in:
       input_prediction: predict_loraexpression/prediction
       pangenome_index_path: pangenome_index_path
@@ -128,7 +128,7 @@ steps:
 
   # Concatenate the index files
   concat_index:
-    run: ../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/common/concat_indices.cwl
+    run: ../../../../code/06_benchmarking/workflows/ModelPipelineIO/cwl/common/concat_indices.cwl
     in:
       index_files: convert_prediction/prediction_index
     out: [combined_index]
