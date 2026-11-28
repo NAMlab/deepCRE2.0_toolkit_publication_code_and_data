@@ -1,0 +1,40 @@
+# DeepCis Prediction Workflow Input File
+# This file contains the input parameters for the DeepCis prediction workflow
+
+# Pan-genome index file (CSV format with genotype, annotation, assembly columns)
+pangenome_index_path:
+  class: File
+  path: ../../../data/genome_index.csv
+
+# Pan-genome root directory path
+pangenome_path:
+  class: Directory
+  path: ../../../data
+
+# Feature type to extract around, e.g. "gene", or "CDS"
+feature_type: "gene"
+
+# Extraction options
+upstream: 4000     # Nucleotides to extract upstream of the gene
+downstream: 4000   # Nucleotides to extract downstream of the gene
+inner_start: 1000  # Nucleotides to extract into the gene from the start
+inner_end: 1000    # Nucleotides to extract into the gene from the end
+pad: 0             # Number of Ns to insert between promoter and terminator. "-1" signals extraction of the flanking regions into separate FASTA sequences
+
+# Skip genes where the gene is too short to fit the inner extraction regions (alternative: padding with N)
+skip_short_genes: true
+
+# Path to the assays directory
+assays_dir:
+  class: Directory
+  path: ../../../data
+
+# Trained DeepCis model
+models:
+  class: Directory
+  path: models/MODEL%all%2%both%0.2964%0.2081%0.8835
+
+# Genotype(s) to run the analysis for (all by default)
+genotypes:
+  - "Arabidopsis_thaliana"
+  - "Zea_mays"
