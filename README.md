@@ -1,10 +1,9 @@
+[![DOI](https://zenodo.org/badge/github/1474269400.svg)](https://doi.org/10.5281/zenodo.24597674)
 # deepCRE Toolkit (Peleke et al., 2026): Publication Code, Data, Models, and Results
 
 Repository accompanying Peleke et al. (2026) (*"dAccessible multi-species prediction of plant gene cis-regulation with deepCRE"*). It collects the curated expression data, gene annotations, training configurations, trained model archives, evaluation tables, and figure/note scripts behind the deepCRE models served at https://deepcre.ipk-gatersleben.de (13 flowering plant species × leaf and root; 232 single-species [SSR], 217 archived shuffled-sequence control [SSC], and 52 multi-species [MSR] models, plus the 45 Peleke et al. 2024 reference models).
 
 All Code, Data and Models have been reviewed and are authored by Simon M. Zumkeller.
-
-> **Scope note:** The benchmark comparing deepCRE against PhytoExpr and PlantCAD2 (Figure 3 and Supplementary Figure 3 of the manuscript) was generated externally by Tobias Pfennig.
 
 ---
 
@@ -19,10 +18,37 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
 | `code/04_figures/` | Publication figure scripts for Figure 1, Figure 2 (leaf), Supplementary Figure 1 (root), Supplementary Figure 2 (cross-tissue), and the Source Data Excel workbook. | [`code/04_figures/README.md`](code/04_figures/README.md) |
 | `code/05_supplementary_figures/` | TensorFlow 2.10 inference/DeepSHAP scripts and pre-computed tables reproducing Supplementary Figures 5 (promoter swaps + ZmUBI1 + conserved-block mutations) and 6 (RAP2.12 haplotype/permutation analyses across 2024 and 2026 models). | [`code/05_supplementary_figures/README.md`](code/05_supplementary_figures/README.md) |
 | `code/06_annotation_frame/` | Scripts and summary TSVs for Supplementary Note 4 (quantifying 5' TSS frame differences and prediction accuracy between Helixer training windows and TAIR10/RefSeq curated annotations across species). | [`code/06_annotation_frame/README.md`](code/06_annotation_frame/README.md) |
+| `code/06_benchmarking/` | Benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) on the *A. thaliana* and *Z. mays* genomes (Figure 3 and Supplementary Figure 3): CWL workflows, Docker/Singularity container definitions, environments and setup scripts; the model code is included as git submodules in `workflows/` (`deepcre`, `phytoexpr`, `plantcad`, `ModelPipelineIO`, `PanGenomeTools`). | [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
 | `results/` | Final evaluation tables (`final/`, `msr/`, `ssc_control/`, `tissue_cross/`) and Table 2 expression-threshold comparison (`label_thresholds_20261126/`). | [`results/README.md`](results/README.md) |
 | `models/` | Trained `.h5` models in `ssr/`, `ssc/`, `msr/`, `peleke2024/`; `model_id_mapping.tsv` (515 2026 models), and `peleke2024_models.tsv` (45 models from Peleke et al., 2024). | [`models/README.md`](models/README.md) |
 | `tutorial/` | Web-tool tutorial inputs (`File_1`–`File_3`, corresponding to Supplementary files 1–3) and tutorial result CSVs (`Tutorial_table{1,2,3}_*.csv`). | [`tutorial/README.md`](tutorial/README.md) |
-| `deepCRE_reimplemented/` | Git submodule pointing to https://github.com/NAMlab/deepCRE_reimplemented (commit `19f6db7`), containing the unmodified core CNN training and prediction code (`train_models.py`, `deepcre_crosspredict.py`). | — |
+| `code/06_benchmarking/workflows/deepcre/` | Git submodule (shared with the benchmark) pointing to https://github.com/NAMlab/deepCRE2.0 (formerly `deepCRE_reimplemented`) at commit `a37db45`, containing the unmodified core CNN training and prediction code (`train_models.py`, `deepcre_crosspredict.py`). The published models were trained at `19f6db7`, two commits earlier; `a37db45` only skips genes whose flanks reach past a contig end (instead of stopping with an error) and adds an error check to `deepcre_interpret.py`. | — |
+
+---
+
+## Benchmark (`code/06_benchmarking/`)
+
+The benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) for Figure 3 and Supplementary Figure 3. Installation and run instructions are in [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md).
+
+**Included in this repository**
+
+| Path in `code/06_benchmarking/` | Contents |
+|---|---|
+| `README.md` | Requirements, installation (cwltool, Apptainer/Singularity or Docker, NVIDIA container toolkit) and how to run the workflows. |
+| `environment.yml` | Conda environment with `cwltool`. |
+| `setup-apptainer.sh`, `setup-docker.sh` | Build the model containers (Apptainer SIF files or Docker images). |
+| `setup-run-aliases.sh` | Shell aliases (`mpl-run`, with Docker/Apptainer and parallel options) for running a workflow. |
+| `workflows/cwl/deepcre/` | CWL tool `predict_crosspredict.cwl` (runs `deepcre_crosspredict.py` from the `workflows/deepcre` submodule), `Dockerfile`, Apptainer `Container.def`, `environment.yml`. |
+| `workflows/cwl/phytoexpr/` | CWL tool `predict.cwl` with `predict.py`, `Dockerfile`, `Container.def`, `environment.yml`. |
+| `workflows/cwl/plantcad/` | CWL tools `tokenize.cwl` and `predict_loraexpression.cwl`, `Dockerfile`, `Container.def`, `environment.yml`, `additional-requirements.txt`. |
+| `workflows/cwl/deepcis/` | CWL tool `predict.cwl` with `predict.py`, `Dockerfile`, `Container.def`, `environment.yml`. |
+| `workflows/deepcre` | Git submodule: https://github.com/NAMlab/deepCRE2.0 at `a37db45` (also used by `code/02_training/` and `code/03_evaluation/`). |
+| `workflows/phytoexpr` | Git submodule: https://github.com/NAMlab/PhytoExpr-inofficial at `5fda808`. |
+| `workflows/plantcad` | Git submodule: https://github.com/plantcad/plantcad at `bc2503d`. |
+| `workflows/PanGenomeTools` | Git submodule: https://github.com/pfennigt/PanGenomeTools at `179c7c0`. |
+| `workflows/ModelPipelineIO` | Git submodule: https://github.com/pfennigt/ModelPipelineIO at `55b64b6` (repository not public; access required). |
+
+**Not included in this repository:** the `runs/` folders that `code/06_benchmarking/README.md` refers to (per-model `run.cwl`/`run.yml`, the predictions shown in the manuscript in each run's `dataset/` folder, `logs/`) and the analysis notebook that draws the figures (`runs/analysis-deepcreComparison/analysis.ipynb`). They are part of the ARC https://git.nfdi4plants.org/szymanskilab/ModelPipeline_DeepCRETK (access required).
 
 ---
 
@@ -46,6 +72,7 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
 | Figure 2 (leaf), Supplementary Figure 1 (root), Supplementary Figure 2 (cross-tissue), Source Data | `code/04_figures/make_fig2_comprehensive.{0,2}.py`, `make_suppfig1_root.2.py`, `make_suppfig2_tissue.7.py`, `make_pub_figures_split.7.py`, `build_source_data_fig2.5.py` | `results/evaluation/` → `EXTERNAL/figure_output/` (or `$FIG_OUT_DIR`) + Source Data `.xlsx` |
 | Supplementary Figures 5 (promoter swaps) and 6 (RAP2.12 variants) | `code/05_supplementary_figures/` (11 inference/DeepSHAP scripts + `make_supp_figures_full.{0,15}.py`, `make_suppfig6_classic.{0,14}.py`) | `tutorial/`, `models/`, TSV/NPZ intermediates in `code/05_supplementary_figures/` → figure PNGs + legend `.txt` |
 | Supplementary Note 4 (annotation frame comparison) | `code/06_annotation_frame/annotation_shift_run{A,B,C,D}.0.py`, `annotation_frame_runE.1.py`, `annotation_frame_runF.0.py` | `data/`, `models/`, `EXTERNAL/refseq_gff/` → `code/06_annotation_frame/*.tsv` |
+| Figure 3 and Supplementary Figure 3 (benchmark against PhytoExpr and PlantCAD2) | `code/06_benchmarking/` (CWL workflows and model submodules) | *A. thaliana* and *Z. mays* genomes and expression data → per-model predictions and benchmark metrics; see [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
 | *A. thaliana* curated-window TAIR10 models | `code/02_training/tair10_exception/` | `arabidopsis_thaliana_{leaf,root}_*_TAIR10.csv`, `validation_set_*.tair10.pickle` → `Atha_TAIR10_*` models |
 
 > **Reproducibility check:** Running `make_fig2_comprehensive.2.py`, `make_suppfig1_root.2.py`, and `make_suppfig2_tissue.7.py` from `results/` reproduces the plotted values of Figure 2, Supplementary Figure 1, and Supplementary Figure 2 byte for byte, and `build_source_data_fig2.5.py` and `build_supplementary_data1.1.py` reproduce every sheet of the Source Data and Supplementary Data 1 workbooks.
@@ -56,9 +83,9 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
 
 1. **Clone the `deepCRE2.0` submodule (only needed if re-training or running `deepcre_crosspredict.py`):**
    ```bash
-   git submodule update --init deepCRE_reimplemented
-   git -C deepCRE_reimplemented checkout 19f6db7
-   cp code/02_training/train_models_seed_restart.*.py deepCRE_reimplemented/src/deepCRE/
+   git submodule update --init code/06_benchmarking/workflows/deepcre
+   git -C code/06_benchmarking/workflows/deepcre checkout 19f6db7   # optional: the exact commit the published models were trained with
+   cp code/02_training/train_models_seed_restart.*.py code/06_benchmarking/workflows/deepcre/src/deepCRE/
    ```
 2. **Decompress annotations/labels/matrices and download RefSeq genome FASTAs (only needed for training/inference):**
    ```bash
@@ -80,7 +107,7 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
      results/evaluation results/evaluation/ssc_control/ssc_control_per_fold.tsv EXTERNAL/figure_output/pub_out/Supplementary_Data_1.xlsx
    ```
 
-Training (`deepCRE2.0`) and TensorFlow inference/DeepSHAP scripts (`code/05_supplementary_figures/`, `code/06_annotation_frame/`) require Python 3.8 + TensorFlow 2.10 (see `deepCRE_reimplemented/pyproject.toml`). Scripts importing `from lib.utils import ...` additionally expect the `lib/` package from https://github.com/NAMlab/streamlit_deepcre_app.
+Training (`deepCRE2.0`) and TensorFlow inference/DeepSHAP scripts (`code/05_supplementary_figures/`, `code/06_annotation_frame/`) require Python 3.8 + TensorFlow 2.10 (see `code/06_benchmarking/workflows/deepcre/pyproject.toml`). Scripts importing `from lib.utils import ...` additionally expect the `lib/` package from https://github.com/NAMlab/streamlit_deepcre_app.
 
 ---
 
