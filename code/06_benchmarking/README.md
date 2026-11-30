@@ -3,12 +3,12 @@
 This repository applies three published models for predicting gene expression based on DNA sequence to genomes of *Arabidopsis thaliana* and *Zea mays*.
 Each model is integrated in workflows with standardized inputs and outputs using the Common Workflow Language (CWL, <https://www.commonwl.org/>).
 
-This benchmarking was performed by Tobias Pfennig and is based on the yet unpublished ModelPipeline (<https://github.com/pfennigt/ModelPipeline>)
+This benchmarking was performed by Tobias Pfennig and is based on the yet unpublished ModelPipeline (<https://github.com/NAMlab/ModelPipeline>)
 
 | Models | Publication |
 | --- | --- |
 | DeepCRE | <https://doi.org/10.1038/s41467-024-47744-0> |
-| PlantCaduceus | <https://doi.org/10.1038/s41467-024-47744-0> |
+| PlantCaduceus | <https://doi.org/10.1016/j.xgen.2026.101329> |
 | PhytoExpr | <https://doi.org/10.1073/pnas.2319811121> |
 
 ## Requirements
