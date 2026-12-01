@@ -20,6 +20,7 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
 | `code/05_supplementary_figures/` | TensorFlow 2.10 inference/DeepSHAP scripts and pre-computed tables reproducing Supplementary Figures 5 (promoter swaps + ZmUBI1 + conserved-block mutations) and 6 (RAP2.12 haplotype/permutation analyses across 2024 and 2026 models). | [`code/05_supplementary_figures/README.md`](code/05_supplementary_figures/README.md) |
 | `code/06_benchmarking/` | Benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) on the *A. thaliana* and *Z. mays* genomes (Figure 3 and Supplementary Figure 3): CWL workflows, Docker/Singularity container definitions, environments and setup scripts; the model code is included as git submodules in `workflows/` (`deepcre`, `phytoexpr`, `plantcad`, `ModelPipelineIO`, `PanGenomeTools`). | [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
 | `results/` | Final evaluation tables (`final/`, `msr/`, `ssc_control/`, `tissue_cross/`) and Table 2 expression-threshold comparison (`label_thresholds_20261126/`). | [`results/README.md`](results/README.md) |
+| `results/benchmarking/` | Benchmarking predictions of deepCRE, PhytoExpr, and PlantCAD2 with an analysis script for figure creation. | [`results/benchmarking/README.md`](results/benchmarking/README.md) |
 | `models/` | Trained `.h5` models in `ssr/`, `ssc/`, `msr/`, and `peleke2024/`; `model_id_mapping.tsv` (515 2026 models); and `peleke2024_models.tsv` (45 models from Peleke et al., 2024). | [`models/README.md`](models/README.md) |
 | `tutorial/` | Web-tool tutorial inputs (`File_1`–`File_3`, corresponding to Supplementary files 1–3) and tutorial result CSVs (`Tutorial_table{1,2,3}_*.csv`). | [`tutorial/README.md`](tutorial/README.md) |
 | `code/06_benchmarking/workflows/deepcre/` | Git submodule (shared with the benchmark) pointing to https://github.com/NAMlab/deepCRE2.0 (formerly `deepCRE_reimplemented`) at commit `a37db45`, containing the unmodified core CNN training and prediction code (`train_models.py`, `deepcre_crosspredict.py`). | — |
@@ -54,7 +55,7 @@ Find the predictions for each model in `results/benchmarking/runs`. The predicti
 
 ## General Conventions
 
-* **Run from repository root:** All analysis and figure scripts assume relative paths starting from the root of this repository (unless explicitly noted as requiring staging alongside the web-app `lib/` modules in `code/05_supplementary_figures/` and `code/06_annotation_frame/`).
+* **Run from repository root:** All analysis and figure scripts assume relative paths starting from the root of this repository (unless explicitly noted as requiring staging alongside the web-app `lib/` modules in `code/05_supplementary_figures/`).
 * **External inputs (`EXTERNAL/`):** Large non-git artifacts (prediction CSVs from cluster inference, raw cluster log directories, RefSeq GFFs for annotation-frame checks, DIAMOND tabular outputs, web-model manifest, and output directories) use explicit `EXTERNAL/<category>/...` placeholders annotated with `# EXTERNAL` comments and documented in [`EXTERNAL_INPUTS.md`](EXTERNAL_INPUTS.md).
 * **Script versioning:** Scripts carry numeric suffixes (`name.N.py`). Only the version used for the final manuscript (plus any earlier version imported at runtime or compared in documentation) is included.
 
@@ -71,10 +72,10 @@ Find the predictions for each model in `results/benchmarking/runs`. The predicti
 | Figure 1 (web tool workflow) | `code/04_figures/build_updated_fig1.py` | `EXTERNAL/figure_inputs/` → `EXTERNAL/figure_output/figures/` |
 | Figure 2 (leaf), Supplementary Figure 1 (root), Supplementary Figure 2 (cross-tissue), Source Data | `code/04_figures/make_fig2_comprehensive.{0,2}.py`, `make_suppfig1_root.2.py`, `make_suppfig2_tissue.7.py`, `make_pub_figures_split.7.py`, `build_source_data_fig2.5.py` | `results/evaluation/` → `EXTERNAL/figure_output/` (or `$FIG_OUT_DIR`) + Source Data `.xlsx` |
 | Supplementary Figures 5 (promoter swaps) and 6 (RAP2.12 variants) | `code/05_supplementary_figures/` (11 inference/DeepSHAP scripts + `make_supp_figures_full.{0,15}.py`, `make_suppfig6_classic.{0,14}.py`) | `tutorial/`, `models/`, TSV/NPZ intermediates in `code/05_supplementary_figures/` → figure PNGs + legend `.txt` |
-| Figure 3 and Supplementary Figure 3 (benchmark against PhytoExpr and PlantCAD2) | `code/06_benchmarking/` (CWL workflows and model submodules) | *A. thaliana* and *Z. mays* genomes and expression data → per-model predictions and benchmark metrics; see [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
+| Figure 3 and Supplementary Figure 3 (benchmark against PhytoExpr and PlantCAD2) | `code/06_benchmarking/` (CWL workflows and model submodules) | *A. thaliana* and *Z. mays* genomes and expression data → `results/benchmarking/` (predictions and analysis script); see [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
 | *A. thaliana* curated-window TAIR10 models | `code/02_training/tair10_exception/` | `arabidopsis_thaliana_{leaf,root}_*_TAIR10.csv`, `validation_set_*.tair10.pickle` → `Atha_TAIR10_*` models |
 
-> **Reproducibility check:** Running `make_fig2_comprehensive.2.py`, `make_suppfig1_root.2.py`, and `make_suppfig2_tissue.7.py` from `results/` reproduces the plotted values of Figure 2, Supplementary Figure 1, and Supplementary Figure 2 byte for byte, and `build_source_data_fig2.5.py` and `build_supplementary_data1.1.py` reproduce every sheet of the Source Data and Supplementary Data 1 workbooks.
+> **Reproducibility check:** Running `make_fig2_comprehensive.2.py`, `make_suppfig1_root.2.py`, and `make_suppfig2_tissue.7.py` from `results/` reproduces the plotted values of Figure 2, Supplementary Figure 1, and Supplementary Figure 2 byte for byte, and `build_source_data_fig2.5.py` and `build_supplementary_data1.1.py` reproduce every sheet of the Source Data and Supplementary Data 1 workbooks. Running `results/benchmarking/analysis.ipynb` reproduces Figure 3 and Supplementary Figure 3 in `results/benchmarking/figures/`.
 
 ---
 
@@ -108,7 +109,7 @@ Find the predictions for each model in `results/benchmarking/runs`. The predicti
 5. **For benchmarking, follow the instructions in [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md):**
    The benchmarking runs in Docker or Apptainer containers; please install either container runtime first.
 
-Training (`deepCRE2.0`) and TensorFlow inference/DeepSHAP scripts (`code/05_supplementary_figures/`, `code/06_annotation_frame/`) require Python 3.8 + TensorFlow 2.10 (see `code/06_benchmarking/workflows/deepcre/pyproject.toml`). Scripts importing `from lib.utils import ...` additionally expect the `lib/` package from https://github.com/NAMlab/streamlit_deepcre_app.
+Training (`deepCRE2.0`) and TensorFlow inference/DeepSHAP scripts (`code/05_supplementary_figures/`) require Python 3.8 + TensorFlow 2.10 (see `code/06_benchmarking/workflows/deepcre/pyproject.toml`). Scripts importing `from lib.utils import ...` additionally expect the `lib/` package from https://github.com/NAMlab/streamlit_deepcre_app.
 
 ---
 
@@ -126,7 +127,7 @@ This repository is structured so new lab members can adapt and extend individual
 3. **Modify expression class thresholds or quantile rules:**
    * Pass custom `--q` / `--seed` flags to `make_labels_dPHYlogic_meanTPM.0.py` or adapt `classify_genes()` in `02_classify_libaries_dPHY.0.3.py`, then inspect shifts via `label_threshold_summary.0.py` and `label_threshold_summary.1.py`.
 4. **Benchmark models on an alternative gene annotation frame:**
-   * Set `RUNE_SPECIES` and `RUNE_REFSEQ_DIR` (see `code/06_annotation_frame/annotation_frame_runE.1.py`) or point a config JSON to an alternative GTF and pickle key (as in `code/02_training/tair10_exception/`).
+   * Point a training config JSON to an alternative GTF and pickle key (as in `code/02_training/tair10_exception/`).
 5. **Re-style or extend downstream figures and workbooks:**
    * Redirect figure outputs via `FIG_OUT_DIR=/path/to/out` or pass CLI output directories to `make_supp_figures_full.15.py`, `make_suppfig6_classic.14.py`, `build_source_data_fig2.5.py`, and `build_supplementary_data1.1.py`.
 

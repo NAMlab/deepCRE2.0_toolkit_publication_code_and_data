@@ -1,6 +1,6 @@
 # Evaluation and Threshold Result Tables (`results/`)
 
-Pre-computed summary tables produced by `code/01_data_preparation/` and `code/03_evaluation/`. All figure scripts in `code/04_figures/` and workbook builders (`build_source_data_fig2.5.py`, `build_supplementary_data1.1.py`) read directly from this directory so figures and supplementary workbooks can be regenerated without re-running cluster inference.
+Pre-computed summary tables produced by `code/01_data_preparation/` and `code/03_evaluation/`. All figure scripts in `code/04_figures/` and workbook builders (`build_source_data_fig2.5.py`, `build_supplementary_data1.1.py`) read directly from this directory so figures and supplementary workbooks can be regenerated without re-running cluster inference. Also includes [`results/benchmarking/`](benchmarking/README.md) with benchmarking prediction runs (`code/06_benchmarking/`) of deepCRE, PhytoExpr, and PlantCAD2 and an analysis script for benchmarking figure creation.
 
 ## Directory Structure
 
@@ -31,16 +31,14 @@ Produced by `code/03_evaluation/tissue_*.py`:
 * `tissue_label_composition.tsv` — Per-species counts of genes stable, swapped, or tissue-specific/intermediate between leaf and root (`tissue_label_composition.1.py`).
 * `tissue_switchers.tsv`, `tissue_switch_direction.tsv`, `tissue_switch_performance.tsv`, `tissue_switch_permutation.tsv` — Directional probability contrast `P(leaf model) - P(root model)`, balanced classification metrics, and permutation tests on genes whose expression class flips between leaf and root (`tissue_cross_switchers.1.py`, `tissue_switch_direction.1.py`, `tissue_switch_performance.0.py`). Feeds **Supplementary Figure 2**.
 
-### Folders for benchmarking prediction runs (code/06_benchmarking/) of deepCRE, PhytoExpr and PlantCAD2 with pre-computed predictions. Includes analysis script for benchmarking figure creation. ###
-Produced by `results/benchmarking/analysis.ipynb` 
-Analysis script reading the predictions in `results/benchmarking/runs` and producing the manuscript figures in `results/benchmarking/figures`.
-Uses:
-Predictions runs for each model using the CWL workflows in `code/06_benchmarking`.
-`results/benchmarking/runs/<MODEL>`
-run.cwl: CWL workflow specifying the steps to take for executing predictions with a model.
-run.yml: An input file into run.cwl that specifies the parameters and files to execute the workflow with.
-dataset/index.csv: An index file specifying the location and content of each prediction
-dataset/<GENOTYPE><NUMBER>.csv: The predictions performed for that model. Each file is a prediction for a given model, genotype and model build (e.g. a deepCRE SSR or MSR model)
+### `results/benchmarking/`
+Benchmarking prediction runs (`code/06_benchmarking/`) of deepCRE, PhytoExpr, and PlantCAD2 with pre-computed predictions and figure generation ([`results/benchmarking/README.md`](benchmarking/README.md)):
+* **`analysis.ipynb`** — Analysis notebook reading the predictions in `results/benchmarking/runs/` and producing Figure 3 and Supplementary Figure 3 in `results/benchmarking/figures/`.
+* **`runs/<MODEL>/`** — Prediction runs for each model using the CWL workflows in `code/06_benchmarking/`:
+  * `run.cwl` — CWL workflow specifying the steps for executing predictions with a model.
+  * `run.yml` — Input file for `run.cwl` specifying parameters and input files.
+  * `dataset/index.csv` — Index file specifying the location and content of each prediction.
+  * `dataset/<GENOTYPE><NUMBER>.csv` — Predictions performed for that model; each file is a prediction for a given model, genotype, and model build (e.g., a deepCRE SSR or MSR model).
 
 ## How to Regenerate or Extend
 

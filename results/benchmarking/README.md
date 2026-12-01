@@ -27,4 +27,4 @@ Use Jupyter in this environment to run the file `analysis.ipynb`
 
 ## Executing Predictions
 
-Please follow the installation and execution instructions in `code/06_benchmarking/README.md`. Please note that you have to run the command `source setup-run-aliases` with your working directory being `code/06_benchmarking`.
+Please follow the installation and execution instructions in `code/06_benchmarking/README.md`. Please note that you have to run the command `source setup-run-aliases.sh` with your working directory being `code/06_benchmarking`.
