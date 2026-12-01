@@ -20,8 +20,7 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
 | `code/06_benchmarking/` | Benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) on the *A. thaliana* and *Z. mays* genomes (Figure 3 and Supplementary Figure 3): CWL workflows, Docker/Singularity container definitions, environments and setup scripts; the model code is included as git submodules in `workflows/` (`deepcre`, `phytoexpr`, `plantcad`, `ModelPipelineIO`, `PanGenomeTools`). | 
 | `code/06_benchmarking/workflows/deepcre/` | Git submodule (shared with the benchmark) pointing to https://github.com/NAMlab/deepCRE2.0 (formerly `deepCRE_reimplemented`) at commit `a37db45`, containing the unmodified core CNN training and prediction code (`train_models.py`, `deepcre_crosspredict.py`).
 [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
-| `results/` | Final evaluation tables (`final/`, `msr/`, `ssc_control/`, `tissue_cross/`) and Table 2 expression-threshold comparison (`label_thresholds_20261126/`). | [`results/README.md`](results/README.md) |
-| `models/` | Trained `.h5` models in `ssr/`, `ssc/`, `msr/`, `peleke2024/`; `model_id_mapping.tsv` (515 2026 models), and `peleke2024_models.tsv` (45 models from Peleke et al., 2024). | [`models/README.md`](models/README.md) |
+| `results/` | Final evaluation tables (`final/`, `msr/`, `ssc_control/`, `tissue_cross/`) and Table 2 expression-threshold comparison (`label_thresholds_20261126/`). [`results/README.md`](results/README.md) `models/`. Trained `.h5` models in `ssr/`, `ssc/`, `msr/`, `peleke2024/`; `model_id_mapping.tsv` (515 2026 models), and `peleke2024_models.tsv` (45 models from Peleke et al., 2024). | [`models/README.md`](models/README.md) |
 | `tutorial/` | Web-tool tutorial inputs (`File_1`–`File_3`, corresponding to Supplementary files 1–3) and tutorial result CSVs (`Tutorial_table{1,2,3}_*.csv`). | [`tutorial/README.md`](tutorial/README.md) |
 — |
 
