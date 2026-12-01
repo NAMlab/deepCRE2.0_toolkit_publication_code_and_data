@@ -103,6 +103,8 @@ The benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) for Fig
    mkdir -p EXTERNAL/figure_output/pub_out
    python3 code/03_evaluation/build_supplementary_data1.1.py \
      results/evaluation results/evaluation/ssc_control/ssc_control_per_fold.tsv EXTERNAL/figure_output/pub_out/Supplementary_Data_1.xlsx
+5. **For benchmarking follow the instructions in `code/06_benchmarking/README.md`.
+   The benchmarking is performed in Docker or Apptainer containers. Please install either of the two software
    ```
 
 Training (`deepCRE2.0`) and TensorFlow inference/DeepSHAP scripts (`code/05_supplementary_figures/`, `code/06_annotation_frame/`) require Python 3.8 + TensorFlow 2.10 (see `code/06_benchmarking/workflows/deepcre/pyproject.toml`). Scripts importing `from lib.utils import ...` additionally expect the `lib/` package from https://github.com/NAMlab/streamlit_deepcre_app.
