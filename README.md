@@ -48,7 +48,7 @@ The benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) for Fig
 | `workflows/PanGenomeTools` | Git submodule: https://github.com/pfennigt/PanGenomeTools at `179c7c0`. |
 | `workflows/ModelPipelineIO` | Git submodule: https://github.com/pfennigt/ModelPipelineIO at `55b64b6` (repository not public; access required). |
 
-**Not included in this repository:** the `runs/` folders that `code/06_benchmarking/README.md` refers to (per-model `run.cwl`/`run.yml`, the predictions shown in the manuscript in each run's `dataset/` folder, `logs/`) and the analysis notebook that draws the figures (`runs/analysis-deepcreComparison/analysis.ipynb`). They are part of the ARC https://git.nfdi4plants.org/szymanskilab/ModelPipeline_DeepCRETK (access required).
+Find the predictions for each model in `results/benchmarking/runs`. The predictions are run by executing the `run.cwl` script with the `run.yml` input file. See the README in `code/06_benchmarking/` for more information. The results used in the manuscript are deposited in the `<model>/dataset` folders. The Jupyter notebook `analysis.ipynb` reads the predictions and creates the manuscript figures.
 
 ---
 
