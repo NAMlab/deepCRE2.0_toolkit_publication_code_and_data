@@ -1,8 +1,8 @@
 # Trained deepCRE Models (`models/`)
+
 All models served on the deepCRE toolkit website (https://deepcre.ipk-gatersleben.de/) are listed in [`deployed_models.tsv`](deployed_models.tsv): 26 single-species models, 2 multi-species models (all 13 species, *B. oleracea* held out) and 8 Peleke et al. (2024) models, with the file name on the website, the file in this directory, accuracy, auROC, MCC and SHA-256. Metrics: single-species models on the paralog-filtered validation genes of their held-out chromosome; multi-species models on the held-out species. The 2024 models were not evaluated in this study (metrics empty). Built by `code/03_evaluation/build_web_model_manifest.2.py`.
 
 The multi-species models used in the benchmark (all 13 species, root; held out *B. oleracea*, *A. thaliana* and *Z. mays*) are listed in [`benchmark_models.tsv`](benchmark_models.tsv) with their held-out metrics and SHA-256; only the *B. oleracea* one is served on the website.
-
 
 All trained Keras `.h5` weights (~4.8 MB each) are stored in this repository:
 
@@ -13,7 +13,7 @@ All trained Keras `.h5` weights (~4.8 MB each) are stored in this repository:
 | `msr/` | 52 multi-species leave-one-species-out models (MSR) |
 | `peleke2024/` | 45 models from Peleke et al. (2024) |
 
-Files carry the names written during training on the cluster (`old_file` in `model_id_mapping.tsv`), the same names used in the `results/` tables; the configs in `code/` point to `models/<group>/<old_file>`. `new_id` is the ID assigned later by `code/02_training/assign_model_ids.0.py` (used in szymodels `model_ids_dPm_v8_withHvul_20261105/`); it is not a file name here.
+Files carry the names written during training on the cluster (`old_file` in `model_id_mapping.tsv`), the same names used in the `results/` tables; the configs in `code/` point to `models/<group>/<old_file>`. `new_id` is the standardized publication ID assigned later by `code/02_training/assign_model_ids.0.py`; it is not a file name here.
 
 ---
 
@@ -35,7 +35,7 @@ Files carry the names written during training on the cluster (`old_file` in `mod
 | `code`, `tissue` | 4-letter species code (`Atha`…`Zmay`) and tissue (`leaf`, `root`); for MSR, the held-out species |
 | `fold_or_heldout` | Held-out chromosome accession (`NC_*`/`NW_*` for SSR/SSC) or held-out species code (MSR) |
 | `old_file` | File name in `models/<group>/`: written during training (`code/02_training/`) and referenced in `results/evaluation/` tables |
-| `new_id` | ID assigned by `assign_model_ids.0.py` (szymodels `model_ids_dPm_v8_withHvul_20261105/`) |
+| `new_id` | Standardized publication ID assigned by `assign_model_ids.0.py` |
 | `in_final_set` | `True` for the 231 converged SSR folds and 52 MSR models evaluated in the manuscript |
 | `status` | `converged`, `converged_rescue`, `control`, or `superseded/partial` |
 | `deployed` | `True` for the 26 deployed SSR fold models |

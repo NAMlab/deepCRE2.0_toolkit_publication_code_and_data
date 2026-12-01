@@ -38,7 +38,7 @@ This folder holds all genome annotations, expression matrices, binary classifica
 
 ## Preparing Data for Training or Extending with a New Species
 
-1. **Before training with `deepCRE_reimplemented`:** unpack compressed annotations/labels and fetch `.fna` assemblies:
+1. **Before training with `deepCRE2.0` (`code/06_benchmarking/workflows/deepcre`):** unpack compressed annotations/labels and fetch `.fna` assemblies:
    ```bash
    gunzip -k data/*/*.gz
    bash data/download_genomes.sh

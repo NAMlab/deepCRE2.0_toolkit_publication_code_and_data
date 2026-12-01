@@ -5,7 +5,7 @@ Each model is integrated in workflows with standardized inputs and outputs using
 
 Find the predictions for each model in `results/benchmarking/runs`. The predictions are run by executing the `run.cwl` script with the `run.yml` input file. See the README in `code/06_benchmarking/` for more information. The results used in the manuscript are deposited in the `<model>/dataset` folders. The Jupyter notebook `analysis.ipynb` reads the predictions and creates the manuscript figures.
 
-This benchmarking was performed by Tobias Pfennig and is based on the yet unpublished ModelPipeline (<https://github.com/NAMlab/ModelPipeline>)
+This benchmarking was performed by Tobias Pfennig and is based on the yet unpublished ModelPipeline (<https://github.com/NAMlab/ModelPipeline>).
 
 | Models | Publication |
 | --- | --- |
@@ -32,9 +32,9 @@ This benchmarking was performed by Tobias Pfennig and is based on the yet unpubl
 Download this repository from <https://git.nfdi4plants.org/szymanskilab/ModelPipeline_DeepCRETK> using the ARCitect.
 Navigate into the created project folder (ModelPipeline_DeepCRETK).
 
-If you have git setup with SSH access ignore this paragraph, otherwise open the file `.gitmodules`.
+If you have Git set up with SSH access, ignore this paragraph; otherwise open the file `.gitmodules`.
 Replace every instance of `git@github.com:` with `https://github.com/`.
-You will be prompted for you GitHub username and password, *but only a personal access token will be accepted as your password* ([GitHub: personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic)).
+You will be prompted for your GitHub username and password, *but only a personal access token will be accepted as your password* ([GitHub: personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic)).
 
 Install the required submodules using
 
@@ -59,9 +59,9 @@ conda activate mpl
 
 ### Install Apptainer (recommended)
 
-Install apptainer following the instructions at <https://apptainer.org/docs/admin/main/installation.html>
+Install Apptainer following the instructions at <https://apptainer.org/docs/admin/main/installation.html>.
 
-Create the containers as flat SIF files by running (this may take a while)
+Create the containers as flat SIF files by running (this may take a while):
 
 ```bash
 bash setup-apptainer.sh
@@ -71,8 +71,8 @@ bash setup-apptainer.sh
 
 Install Docker following the instructions at <https://docs.docker.com/>.
 
-The CWL runs are executed in Docker containers for reproducibility and avoiding package conflicts.
-Create the relevant containers by running (this may take a while)
+The CWL runs are executed in Docker containers for reproducibility and to avoid package conflicts.
+Create the relevant containers by running (this may take a while):
 
 ```bash
 bash setup-docker.sh
@@ -156,7 +156,7 @@ source setup-run-aliases.sh
 ```
 
 > [!NOTE]
-> You have to run `source setup-run-aliases.sh` each time you open a new shell
+> You have to run `source setup-run-aliases.sh` each time you open a new shell.
 
 And then move into the `runs` directory of a model.
 Then you have access to the following commands in your current shell:
@@ -185,16 +185,16 @@ mpl-run -sp
 mpl-run reset
 ```
 
-The predictions will be output into the runs' `dataset` folder.
-One file is created each combination of model, prediction track, build and genotype.
-The accompanying `index.csv` file lists all files in that folder whith their respective prediction.
+The predictions will be output into each run's `dataset` folder.
+One file is created for each combination of model, prediction track, build, and genotype.
+The accompanying `index.csv` file lists all files in that folder with their respective predictions.
 
 The `logs` folder contains any logs, print statements, etc. produced by the workflow steps.
-The overall status of a run is logged in `logs/run/run.error.log`
+The overall status of a run is logged in `logs/run/run.error.log`.
 
 #### Running with Apptainer / Singularity (recommended)
 
-To use apptainer for running, you first have to set the following environment variables from the projects root directory:
+To use Apptainer for running, you first have to set the following environment variables from the project's root directory:
 
 ```bash
 export SINGULARITY_CACHEDIR=../../workflows/cwl/containers
@@ -218,7 +218,7 @@ cwltool --singularity --parallel --strict-memory-limit --outdir dataset --log-di
 
 #### Running with Docker
 
-To use docker for running, use
+To use Docker for running, use:
 
 ```bash
 cwltool --outdir dataset --log-dir logs --timestamps --disable-color --enable-ext run.cwl run.yml  > logs/run/run.log 2> logs/run/run.error.log

@@ -1,7 +1,8 @@
 [![DOI](https://zenodo.org/badge/github/1474269400.svg)](https://doi.org/10.5281/zenodo.24597674)
+
 # deepCRE Toolkit (Peleke et al., 2026): Publication Code, Data, Models, and Results
 
-Repository accompanying Peleke et al. (2026) (*"Accessible multi-species prediction of plant gene cis-regulation with deepCRE"*). It collects the curated expression data, gene annotations, training configurations, trained model archives, evaluation tables, and figure/note scripts behind the deepCRE models served at https://deepcre.ipk-gatersleben.de (13 flowering plant species × leaf and root; 232 single-species [SSR], 217 archived shuffled-sequence control [SSC], and 52 multi-species [MSR] models, plus the 45 Peleke et al. 2024 reference models).
+Repository accompanying Peleke et al. (2026) (*"Accessible multi-species prediction of plant gene cis-regulation with deepCRE"*). It collects the curated expression data, gene annotations, training configurations, trained model archives, evaluation tables, and figure/note scripts behind the deepCRE models served at https://deepcre.ipk-gatersleben.de (13 flowering plant species × leaf and root; 232 single-species [SSR], 231 shuffled-sequence control [SSC], and 52 multi-species [MSR] models, plus the 45 Peleke et al. 2024 reference models).
 
 All Code, Data and Models have been reviewed and are authored by Simon M. Zumkeller.
 
@@ -17,12 +18,11 @@ All Code, Data and Models have been reviewed and are authored by Simon M. Zumkel
 | `code/03_evaluation/` | Configs and cluster scripts for held-out-chromosome and cross-species inference, plus balanced validation metrics, Supplementary Table 1 fold counts, Supplementary Data 1 workbook builder, web-model manifest builder, MSR evaluation, and cross-tissue switcher analyses. | [`code/03_evaluation/README.md`](code/03_evaluation/README.md) |
 | `code/04_figures/` | Publication figure scripts for Figure 1, Figure 2 (leaf), Supplementary Figure 1 (root), Supplementary Figure 2 (cross-tissue), and the Source Data Excel workbook. | [`code/04_figures/README.md`](code/04_figures/README.md) |
 | `code/05_supplementary_figures/` | TensorFlow 2.10 inference/DeepSHAP scripts and pre-computed tables reproducing Supplementary Figures 5 (promoter swaps + ZmUBI1 + conserved-block mutations) and 6 (RAP2.12 haplotype/permutation analyses across 2024 and 2026 models). | [`code/05_supplementary_figures/README.md`](code/05_supplementary_figures/README.md) |
-| `code/06_benchmarking/` | Benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) on the *A. thaliana* and *Z. mays* genomes (Figure 3 and Supplementary Figure 3): CWL workflows, Docker/Singularity container definitions, environments and setup scripts; the model code is included as git submodules in `workflows/` (`deepcre`, `phytoexpr`, `plantcad`, `ModelPipelineIO`, `PanGenomeTools`). | 
-| `code/06_benchmarking/workflows/deepcre/` | Git submodule (shared with the benchmark) pointing to https://github.com/NAMlab/deepCRE2.0 (formerly `deepCRE_reimplemented`) at commit `a37db45`, containing the unmodified core CNN training and prediction code (`train_models.py`, `deepcre_crosspredict.py`).
-[`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
-| `results/` | Final evaluation tables (`final/`, `msr/`, `ssc_control/`, `tissue_cross/`) and Table 2 expression-threshold comparison (`label_thresholds_20261126/`). [`results/README.md`](results/README.md) `models/`. Trained `.h5` models in `ssr/`, `ssc/`, `msr/`, `peleke2024/`; `model_id_mapping.tsv` (515 2026 models), and `peleke2024_models.tsv` (45 models from Peleke et al., 2024). | [`models/README.md`](models/README.md) |
+| `code/06_benchmarking/` | Benchmark of deepCRE against PhytoExpr and PlantCaduceus (PlantCAD2) on the *A. thaliana* and *Z. mays* genomes (Figure 3 and Supplementary Figure 3): CWL workflows, Docker/Singularity container definitions, environments and setup scripts; the model code is included as git submodules in `workflows/` (`deepcre`, `phytoexpr`, `plantcad`, `ModelPipelineIO`, `PanGenomeTools`). | [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md) |
+| `results/` | Final evaluation tables (`final/`, `msr/`, `ssc_control/`, `tissue_cross/`) and Table 2 expression-threshold comparison (`label_thresholds_20261126/`). | [`results/README.md`](results/README.md) |
+| `models/` | Trained `.h5` models in `ssr/`, `ssc/`, `msr/`, and `peleke2024/`; `model_id_mapping.tsv` (515 2026 models); and `peleke2024_models.tsv` (45 models from Peleke et al., 2024). | [`models/README.md`](models/README.md) |
 | `tutorial/` | Web-tool tutorial inputs (`File_1`–`File_3`, corresponding to Supplementary files 1–3) and tutorial result CSVs (`Tutorial_table{1,2,3}_*.csv`). | [`tutorial/README.md`](tutorial/README.md) |
-— |
+| `code/06_benchmarking/workflows/deepcre/` | Git submodule (shared with the benchmark) pointing to https://github.com/NAMlab/deepCRE2.0 (formerly `deepCRE_reimplemented`) at commit `a37db45`, containing the unmodified core CNN training and prediction code (`train_models.py`, `deepcre_crosspredict.py`). | — |
 
 ---
 
@@ -104,9 +104,9 @@ Find the predictions for each model in `results/benchmarking/runs`. The predicti
    mkdir -p EXTERNAL/figure_output/pub_out
    python3 code/03_evaluation/build_supplementary_data1.1.py \
      results/evaluation results/evaluation/ssc_control/ssc_control_per_fold.tsv EXTERNAL/figure_output/pub_out/Supplementary_Data_1.xlsx
-5. **For benchmarking follow the instructions in `code/06_benchmarking/README.md`.
-   The benchmarking is performed in Docker or Apptainer containers. Please install either of the two software
    ```
+5. **For benchmarking, follow the instructions in [`code/06_benchmarking/README.md`](code/06_benchmarking/README.md):**
+   The benchmarking runs in Docker or Apptainer containers; please install either container runtime first.
 
 Training (`deepCRE2.0`) and TensorFlow inference/DeepSHAP scripts (`code/05_supplementary_figures/`, `code/06_annotation_frame/`) require Python 3.8 + TensorFlow 2.10 (see `code/06_benchmarking/workflows/deepcre/pyproject.toml`). Scripts importing `from lib.utils import ...` additionally expect the `lib/` package from https://github.com/NAMlab/streamlit_deepcre_app.
 
@@ -134,4 +134,4 @@ This repository is structured so new lab members can adapt and extend individual
 
 ## AI-Assisted Editing and Authorization
 
-The deepCRE pipeline, models, and analyses were developed by the study authors. AI coding assistants (Claude Code Opus5 and Opus5.5 and Google Antigravity) were used selectively to help refactor helper/evaluation scripts, adapt configurations, and structure repository documentation; the codebase and the data is not AI-generated. All code, configurations, data tables, and documentation in this repository were verified against the manuscript outputs and reviewed and authorized by **S.M.Z.**
+The deepCRE pipeline, models, and analyses were developed by the study authors. AI coding assistants (Claude Code Opus5 and Opus5.5 and Google Antigravity) were used selectively to help refactor helper/evaluation scripts, adapt configurations, and structure repository documentation; the codebase and data are not AI-generated. All code, configurations, data tables, and documentation in this repository were verified against the manuscript outputs and reviewed and authorized by **S.M.Z.**
