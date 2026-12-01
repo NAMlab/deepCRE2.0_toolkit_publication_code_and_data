@@ -3,6 +3,8 @@
 This repository applies three published models for predicting gene expression based on DNA sequence to genomes of *Arabidopsis thaliana* and *Zea mays*.
 Each model is integrated in workflows with standardized inputs and outputs using the Common Workflow Language (CWL, <https://www.commonwl.org/>).
 
+Find the predictions for each model in `results/benchmarking/runs`. The predictions are run by executing the `run.cwl` script with the `run.yml` input file. See the README in `code/06_benchmarking/` for more information. The results used in the manuscript are deposited in the `<model>/dataset` folders. The Jupyter notebook `analysis.ipynb` reads the predictions and creates the manuscript figures.
+
 This benchmarking was performed by Tobias Pfennig and is based on the yet unpublished ModelPipeline (<https://github.com/NAMlab/ModelPipeline>)
 
 | Models | Publication |
