@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/github/840200856.svg)](https://doi.org/10.5281/zenodo.24741036)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24741036.svg)](https://doi.org/10.5281/zenodo.24741036)
 
 # deepCRE Toolkit (Peleke et al., 2026): Publication Code, Data, Models, and Results
 
